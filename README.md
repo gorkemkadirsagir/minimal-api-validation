@@ -5,6 +5,8 @@ ASP.NET Core **10** ile gelen `builder.Services.AddValidation()` özelliğini ku
 Hiçbir Controller, `ModelState.IsValid` veya elle yazılmış `if` kontrolü yoktur: Geçersiz istekler endpoint'e
 **hiç ulaşmaz**, framework otomatik olarak `400 Bad Request` + RFC 9457 `ValidationProblemDetails` döner.
 
+![Etkinlik Kayıt API arayüzü](docs/ekran.png)
+
 ## Çalıştırma
 
 | Yöntem | Komut |
