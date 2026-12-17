@@ -1,0 +1,81 @@
+@host = http://localhost:5080
+
+###
+GET {{host}}/saglik
+
+###
+GET {{host}}/api/etkinlikler?sayfa=1&boyut=10
+
+###
+GET {{host}}/api/etkinlikler?sayfa=0&boyut=100
+
+###
+GET {{host}}/api/etkinlikler/0
+
+###
+POST {{host}}/api/etkinlikler
+Content-Type: application/json
+
+{
+  "ad": "API",
+  "kontenjan": 0,
+  "webSitesi": "site",
+  "mekan": { "ad": "M", "adres": "kisa", "postaKodu": "12" }
+}
+
+###
+POST {{host}}/api/etkinlikler
+Content-Type: application/json
+
+{
+  "ad": "Hackathon Denemesi",
+  "kategori": "Hackathon",
+  "baslangicTarihi": "2030-01-10T10:00",
+  "bitisTarihi": "2030-01-09T10:00",
+  "kontenjan": 5,
+  "mekan": { "ad": "Mekan", "sehir": "Bursa", "adres": "Uzun bir adres satırı" }
+}
+
+###
+POST {{host}}/api/etkinlikler
+Content-Type: application/json
+
+{
+  "ad": "Yapay Zekâ Semineri",
+  "kategori": "Seminer",
+  "baslangicTarihi": "2030-03-01T14:00",
+  "bitisTarihi": "2030-03-01T17:00",
+  "kontenjan": 80,
+  "ucret": 0,
+  "webSitesi": "https://learn.microsoft.com",
+  "etiketler": ["ai", "dotnet"],
+  "mekan": { "ad": "Konferans Salonu", "sehir": "Eskişehir", "adres": "İki Eylül Kampüsü, Tepebaşı", "postaKodu": "26555" }
+}
+
+###
+POST {{host}}/api/etkinlikler/1/katilimcilar
+Content-Type: application/json
+
+{
+  "adSoyad": "A1",
+  "eposta": "ali@",
+  "epostaTekrar": "veli@ornek.com",
+  "telefon": "12345",
+  "tcKimlikNo": "12345678901",
+  "yas": 12,
+  "kvkkOnay": false
+}
+
+###
+POST {{host}}/api/etkinlikler/2/katilimcilar
+Content-Type: application/json
+
+{
+  "adSoyad": "Ayşe Yılmaz",
+  "eposta": "ayse@ornek.com",
+  "epostaTekrar": "ayse@ornek.com",
+  "telefon": "05321234567",
+  "tcKimlikNo": "10000000146",
+  "yas": 21,
+  "kvkkOnay": true
+}

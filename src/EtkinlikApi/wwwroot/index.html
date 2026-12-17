@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etkinlik Kayıt Sistemi · Minimal API Doğrulama</title>
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">✓</span>
+    <div>
+      <h1>Etkinlik Kayıt Sistemi</h1>
+      <p>ASP.NET Core 10 · Minimal API · Data Annotations ile otomatik doğrulama</p>
+    </div>
+  </div>
+  <nav>
+    <span id="saglik" class="pill">bağlanıyor…</span>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Etkinlikler</h2>
+      <div class="search">
+        <input id="arama" placeholder="Ara…" maxlength="80">
+        <select id="boyut" title="Sayfa boyutu (1-50 arası geçerli)">
+          <option>10</option><option>5</option><option value="100">100 (geçersiz)</option>
+        </select>
+        <button class="ghost" id="yenile">Yenile</button>
+      </div>
+    </div>
+    <div id="liste" class="cards"></div>
+    <div id="listeHata"></div>
+  </section>
+
+  <section class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="t-etkinlik">Etkinlik Oluştur</button>
+      <button class="tab" data-tab="t-katilimci">Katılımcı Kaydı</button>
+    </div>
+
+    <form id="t-etkinlik" class="tabpane active" novalidate data-endpoint="/api/etkinlikler">
+      <div class="grid">
+        <label class="span2">Etkinlik adı
+          <input name="Ad"></label>
+        <label>Kategori
+          <select name="Kategori"><option value="">— seçiniz —</option><option>Konferans</option><option>Atolye</option><option>Seminer</option><option>Hackathon</option><option>Konser</option></select></label>
+        <label>Kontenjan
+          <input name="Kontenjan" data-type="int" inputmode="numeric"></label>
+        <label>Başlangıç
+          <input name="BaslangicTarihi" type="datetime-local"></label>
+        <label>Bitiş
+          <input name="BitisTarihi" type="datetime-local"></label>
+        <label>Ücret (TL)
+          <input name="Ucret" data-type="decimal" inputmode="decimal"></label>
+        <label>Web sitesi
+          <input name="WebSitesi"></label>
+        <label class="span2">Etiketler (virgülle)
+          <input name="Etiketler" data-type="list"></label>
+        <label class="span2">Açıklama
+          <textarea name="Aciklama" rows="2"></textarea></label>
+      </div>
+      <fieldset>
+        <legend>Mekan</legend>
+        <div class="grid">
+          <label>Mekan adı<input name="Mekan.Ad"></label>
+          <label>Şehir<input name="Mekan.Sehir"></label>
+          <label class="span2">Açık adres<input name="Mekan.Adres"></label>
+          <label>Posta kodu<input name="Mekan.PostaKodu"></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="ghost" data-fill="etkinlik-hatali">Hatalı veriyle doldur</button>
+        <button type="button" class="ghost" data-fill="etkinlik-gecerli">Geçerli veriyle doldur</button>
+        <button type="submit" class="primary">Gönder (POST)</button>
+      </div>
+    </form>
+
+    <form id="t-katilimci" class="tabpane" novalidate data-endpoint="/api/etkinlikler/{id}/katilimcilar">
+      <div class="grid">
+        <label class="span2">Etkinlik
+          <select id="etkinlikSec"></select></label>
+        <label class="span2">Ad soyad<input name="AdSoyad"></label>
+        <label>E-posta<input name="Eposta"></label>
+        <label>E-posta (tekrar)<input name="EpostaTekrar"></label>
+        <label>Telefon<input name="Telefon"></label>
+        <label>T.C. Kimlik No<input name="TcKimlikNo" maxlength="11"></label>
+        <label>Yaş<input name="Yas" data-type="int"></label>
+        <label class="check"><input type="checkbox" name="KvkkOnay" data-type="bool"> KVKK metnini okudum, onaylıyorum</label>
+      </div>
+      <div class="actions">
+        <button type="button" class="ghost" data-fill="katilimci-hatali">Hatalı veriyle doldur</button>
+        <button type="button" class="ghost" data-fill="katilimci-gecerli">Geçerli veriyle doldur</button>
+        <button type="submit" class="primary">Kayıt Ol (POST)</button>
+      </div>
+    </form>
+
+    <div class="response">
+      <div class="response-head"><h3>Sunucu yanıtı</h3><span id="durum" class="status">—</span></div>
+      <pre class="code" id="yanit">Henüz istek gönderilmedi.</pre>
+    </div>
+  </section>
+</main>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>

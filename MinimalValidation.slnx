@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EtkinlikApi/EtkinlikApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EtkinlikApi.Tests/EtkinlikApi.Tests.csproj" />
+  </Folder>
+</Solution>
